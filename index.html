@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07090c">
+  <meta name="description" content="Sanxy Black Cyber — ruang virtual untuk kebersamaan, kreativitas, dan saling menghormati.">
+  <meta property="og:title" content="SANXY BLACK CYBER | RAJA VIRTUAL">
+  <meta property="og:description" content="Bukan sekadar nama. Ini identitas dan kebersamaan di dunia virtual.">
+  <meta property="og:type" content="website">
+  <title>SANXY BLACK CYBER | RAJA VIRTUAL</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #07090c;
+      --surface: #10141a;
+      --surface-raised: #151a21;
+      --text: #f5f7f8;
+      --muted: #a7b0b8;
+      --line: #252d35;
+      --mint: #57f5d0;
+      --pink: #ff668b;
+      --content: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Space Grotesk", "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background-image:
+        linear-gradient(rgb(87 245 208 / 5%) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(87 245 208 / 5%) 1px, transparent 1px);
+      background-size: 42px 42px;
+      content: "";
+      mask-image: radial-gradient(ellipse at center, #000 20%, transparent 78%);
+      pointer-events: none;
+    }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; }
+    .container { width: min(var(--content), calc(100% - 40px)); margin-inline: auto; }
+
+    .site-header {
+      position: sticky;
+      z-index: 5;
+      top: 0;
+      border-bottom: 1px solid rgb(255 255 255 / 8%);
+      background: rgb(7 9 12 / 88%);
+      backdrop-filter: blur(14px);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .logo {
+      font-family: "Orbitron", "Arial", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      text-decoration: none;
+    }
+    .logo span { color: var(--mint); }
+    .online {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgb(87 245 208 / 35%);
+      border-radius: 999px;
+      padding: 6px 12px;
+      color: var(--mint);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .online::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 12px var(--mint);
+      content: "";
+    }
+
+    .hero {
+      position: relative;
+      padding: clamp(72px, 12vw, 128px) 0 70px;
+      text-align: center;
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      z-index: -1;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: .18;
+      content: "";
+      pointer-events: none;
+    }
+    .hero::before { top: 5%; left: -12%; background: var(--mint); }
+    .hero::after { right: -12%; bottom: 0; background: var(--pink); }
+    .eyebrow, .section-kicker {
+      color: var(--mint);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    h1, h2, h3, .stat {
+      font-family: "Orbitron", "Arial", sans-serif;
+      line-height: 1.12;
+    }
+    .hero h1 {
+      margin: 20px 0;
+      font-size: clamp(43px, 10vw, 92px);
+      letter-spacing: -3px;
+    }
+    .hero h1 .outline {
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--text);
+    }
+    .hero h1 .accent { color: var(--mint); text-shadow: 0 0 34px rgb(87 245 208 / 35%); }
+    .hero-copy {
+      max-width: 620px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    .button {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary {
+      background: var(--mint);
+      color: #06120f;
+      box-shadow: 0 0 26px rgb(87 245 208 / 20%);
+    }
+    .button-primary:hover { box-shadow: 0 0 34px rgb(87 245 208 / 38%); }
+    .button-secondary { border-color: var(--line); background: #101318; }
+    .button-secondary:hover { border-color: var(--mint); }
+
+    .ticker {
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      padding: 13px 0;
+      color: var(--mint);
+      font-family: "Orbitron", "Arial", sans-serif;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+    .ticker span { padding-inline: 8px; }
+    .ticker span + span::before { padding-right: 16px; color: var(--pink); content: "✦"; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding-block: 64px;
+    }
+    .card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: clamp(22px, 4vw, 30px);
+      background: linear-gradient(145deg, var(--surface-raised), var(--surface));
+    }
+    .card::before {
+      position: absolute;
+      top: 0;
+      right: 12%;
+      left: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--mint), transparent);
+      content: "";
+    }
+    .card h2 { margin: 0 0 12px; font-size: 18px; }
+    .card h2 span { color: var(--pink); }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .tag {
+      display: inline-block;
+      margin-top: 18px;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgb(87 245 208 / 10%);
+      color: var(--mint);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .tag-pink { background: rgb(255 102 139 / 11%); color: #ff91ac; }
+
+    .join-card {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 22px;
+      margin-block: 0 70px;
+      border: 1px solid rgb(87 245 208 / 30%);
+      border-radius: 24px;
+      padding: clamp(22px, 5vw, 38px);
+      background: linear-gradient(110deg, #f7fbfa, #dce8e5);
+      color: #101719;
+    }
+    .crown { font-size: 48px; }
+    .join-card h2 { margin: 0; font-size: clamp(21px, 4vw, 29px); }
+    .join-card h2 span { color: #d83f68; }
+    .join-card p { margin: 9px 0 0; color: #465156; font-size: 14px; }
+    .join-card .button { background: #101719; color: var(--mint); white-space: nowrap; }
+    .join-card .button:hover { box-shadow: 0 0 20px rgb(0 0 0 / 18%); }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 20px;
+      color: #879199;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-align: center;
+    }
+    footer p { margin: 0; }
+    @media (max-width: 680px) {
+      .container { width: min(var(--content), calc(100% - 32px)); }
+      .header-inner { min-height: 68px; }
+      .logo { font-size: 11px; letter-spacing: 1px; }
+      .online { padding: 6px 9px; font-size: 9px; letter-spacing: .5px; }
+      .cards { grid-template-columns: 1fr; gap: 12px; padding-block: 44px; }
+      .join-card { grid-template-columns: auto 1fr; gap: 12px 16px; margin-bottom: 48px; }
+      .join-card .button { grid-column: 1 / -1; width: 100%; }
+      .crown { font-size: 38px; }
+    }
+    @media (max-width: 380px) {
+      .logo { max-width: 150px; line-height: 1.5; }
+      .online { font-size: 8px; }
+      .hero h1 { letter-spacing: -2px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home" aria-label="Sanxy Black Cyber, beranda">SANXY <span>// BLACK CYBER</span></a>
+      <span class="online">ONLINE <span aria-hidden="true">•</span> VIRTUAL KINGDOM</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="home" aria-labelledby="hero-title">
+      <span class="eyebrow">WELCOME TO THE DARK SIDE</span>
+      <h1 id="hero-title">SANXY<br><span class="outline">BLACK</span> <span class="accent">CYBER</span></h1>
+      <p class="hero-copy">Bukan sekadar nama. Ini identitas dan tempat untuk bertumbuh bersama di dunia virtual. Tetap percaya diri, saling menghormati, dan jadi diri sendiri.</p>
+      <div class="actions">
+        <a class="button button-primary" href="https://t.me/sxywfn" target="_blank" rel="noopener noreferrer">👑 JOIN KINGDOM <span aria-hidden="true">↗</span></a>
+        <a class="button button-secondary" href="#rules">⚡ LIHAT RULES</a>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Sanxy Black Cyber, solidarity number one, family uhuy">
+      <span>SANXY BLACK CYBER</span><span>RAJA VIRTUAL</span><span>SOLIDARITY NUMBER ONE</span><span>FAMILY UHUY</span>
+    </div>
+
+    <section class="cards container" aria-label="Tentang komunitas">
+      <article class="card">
+        <h2>🕳️ BLACK CYBER</h2>
+        <p>Nuansa gelap dengan energi kreatif. Tampil misterius, tetap elegan, dan tunjukkan versi terbaik dirimu di ruang virtual.</p>
+        <span class="tag">⚡ MODE: GHOST</span>
+      </article>
+      <article class="card">
+        <h2>👑 RAJA <span>VIRTUAL</span></h2>
+        <p>Jadi pemimpin berarti memberi contoh. Sanxy mengajak semua anggota untuk percaya diri, kompak, dan saling mendukung.</p>
+        <span class="tag tag-pink">👑 STATUS: KING</span>
+      </article>
+      <article class="card">
+        <h2>🤝 SOLIDARITY NUMBER ONE</h2>
+        <p>Siapa pun kamu, semua disambut dengan baik. Kita saling menjaga, saling menyemangati, dan tumbuh bersama sebagai keluarga.</p>
+        <span class="tag">❤️ FAMILY UHUY</span>
+      </article>
+      <article class="card" id="rules">
+        <h2>🔥 RULES KINGDOM</h2>
+        <p>Wajib makrab • Anti-drama • Wajib CN/WA/TT • Bercanda dengan bijak • Utamakan rasa hormat dan jaga privasi anggota.</p>
+        <span class="tag tag-pink">⛔ JANGAN SEBARKAN ISI GRUP</span>
+      </article>
+    </section>
+
+    <section class="join-card container" aria-labelledby="join-title">
+      <div class="crown" aria-hidden="true">👑</div>
+      <div>
+        <h2 id="join-title">RAJA VIRTUAL<br><span>SANXY</span></h2>
+        <p>“I always look at them from above 🕳️”<br>Tetap tenang, tetap elegan, dan selalu dukung satu sama lain.</p>
+      </div>
+      <a class="button" href="https://t.me/sxywfn" target="_blank" rel="noopener noreferrer">GABUNG DI TELEGRAM <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <p>SANXY BLACK CYBER © 2026 — FAMILY UHUY • RAJA VIRTUAL</p>
+  </footer>
+</body>
+</html>
